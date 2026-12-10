@@ -320,6 +320,7 @@ jobs:
           # supported by important vendors such as AWS-LC.
           - { name: openssl, version: 1.1.1w }
           - { name: openssl, version: 3.5.10 }
+          - { name: openssl, version: 4.0.4 }
     env:
       SSLLIB_VER: ${{ matrix.ssllib.version }}
       MULTISSL_DIR: ${{ github.workspace }}/multissl
