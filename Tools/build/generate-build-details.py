@@ -88,6 +88,10 @@ def get_extension_suffixes() -> list[str]:
         return []
     if dynloadfile == 'dynload_hpux.o':
         return [sysconfig.get_config_var('EXT_SUFFIX'), '.sl']
+    if dynloadfile == 'dynload_win.o':
+        debug_suffix = '_d' if sysconfig.get_config_var('Py_DEBUG') else ''
+        untagged_suffix = f'{debug_suffix}.pyd'
+        return [sysconfig.get_config_var('EXT_SUFFIX'), untagged_suffix]
     if dynloadfile != 'dynload_shlib.o':
         raise ValueError(f'Unsupported DYNLOADFILE: {dynloadfile!r}')
 
